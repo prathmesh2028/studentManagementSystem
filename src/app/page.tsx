@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import LoginForm from '@/components/auth/login-form';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import LoginFormClient from '@/components/auth/login-form-client';
 
 export default function Home() {
   const loginImage = PlaceHolderImages.find(p => p.id === 'login-hero');
@@ -39,7 +39,7 @@ export default function Home() {
               <CardDescription>Select your role to access your dashboard</CardDescription>
             </CardHeader>
             <CardContent>
-              <LoginForm />
+              <LoginFormClient />
             </CardContent>
           </Card>
         </div>
