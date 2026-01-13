@@ -3,14 +3,15 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Bell, Search } from 'lucide-react';
+import { Bell, Search, ChevronRight } from 'lucide-react';
+import * as React from 'react';
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
+  Breadcrumb as ShadcnBreadcrumb,
+  BreadcrumbItem as ShadcnBreadcrumbItem,
+  BreadcrumbLink as ShadcnBreadcrumbLink,
+  BreadcrumbList as ShadcnBreadcrumbList,
+  BreadcrumbPage as ShadcnBreadcrumbPage,
+  BreadcrumbSeparator as ShadcnBreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import {
@@ -37,28 +38,28 @@ function BreadcrumbNav() {
   const segments = pathname.split('/').filter(Boolean);
 
   return (
-    <Breadcrumb className="hidden md:flex">
-      <BreadcrumbList>
+    <ShadcnBreadcrumb className="hidden md:flex">
+      <ShadcnBreadcrumbList>
         {segments.map((segment, index) => {
           const href = '/' + segments.slice(0, index + 1).join('/');
           const isLast = index === segments.length - 1;
           return (
             <React.Fragment key={href}>
-              <BreadcrumbItem>
+              <ShadcnBreadcrumbItem>
                 {isLast ? (
-                  <BreadcrumbPage className="capitalize">{segment}</BreadcrumbPage>
+                  <ShadcnBreadcrumbPage className="capitalize">{segment}</ShadcnBreadcrumbPage>
                 ) : (
-                  <BreadcrumbLink asChild>
+                  <ShadcnBreadcrumbLink asChild>
                     <Link href={href} className="capitalize">{segment}</Link>
-                  </BreadcrumbLink>
+                  </ShadcnBreadcrumbLink>
                 )}
-              </BreadcrumbItem>
-              {!isLast && <BreadcrumbSeparator />}
+              </ShadcnBreadcrumbItem>
+              {!isLast && <ShadcnBreadcrumbSeparator />}
             </React.Fragment>
           );
         })}
-      </BreadcrumbList>
-    </Breadcrumb>
+      </ShadcnBreadcrumbList>
+    </ShadcnBreadcrumb>
   );
 }
 
@@ -131,93 +132,3 @@ export function Header() {
     </header>
   );
 }
-
-// Dummy Breadcrumb component to avoid errors if not installed
-// In a real app, this would come from `shadcn/ui`
-import * as React from 'react';
-import { cn } from '@/lib/utils';
-import { ChevronRight } from 'lucide-react';
-
-const Breadcrumb = React.forwardRef<
-  HTMLElement,
-  React.ComponentPropsWithoutRef<'nav'> & {
-    separator?: React.ReactNode
-  }
->(({ ...props }, ref) => <nav ref={ref} aria-label="breadcrumb" {...props} />)
-Breadcrumb.displayName = 'Breadcrumb'
-
-const BreadcrumbList = React.forwardRef<
-  HTMLOListElement,
-  React.ComponentPropsWithoutRef<'ol'>
->(({ className, ...props }, ref) => (
-  <ol
-    ref={ref}
-    className={cn(
-      'flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5',
-      className
-    )}
-    {...props}
-  />
-))
-BreadcrumbList.displayName = 'BreadcrumbList'
-
-const BreadcrumbItem = React.forwardRef<
-  HTMLLIElement,
-  React.ComponentPropsWithoutRef<'li'>
->(({ className, ...props }, ref) => (
-  <li
-    ref={ref}
-    className={cn('inline-flex items-center gap-1.5', className)}
-    {...props}
-  />
-))
-BreadcrumbItem.displayName = 'BreadcrumbItem'
-
-const BreadcrumbLink = React.forwardRef<
-  HTMLAnchorElement,
-  React.ComponentPropsWithoutRef<'a'> & {
-    asChild?: boolean
-  }
->(({ asChild, className, ...props }, ref) => {
-  const Comp = asChild ? 'span' : 'a'
-
-  return (
-    <Comp
-      ref={ref}
-      className={cn('transition-colors hover:text-foreground', className)}
-      {...props}
-    />
-  )
-})
-BreadcrumbLink.displayName = 'BreadcrumbLink'
-
-const BreadcrumbPage = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<'span'>
->(({ className, ...props }, ref) => (
-  <span
-    ref={ref}
-    role="link"
-    aria-disabled="true"
-    aria-current="page"
-    className={cn('font-normal text-foreground', className)}
-    {...props}
-  />
-))
-BreadcrumbPage.displayName = 'BreadcrumbPage'
-
-const BreadcrumbSeparator = ({
-  children,
-  className,
-  ...props
-}: React.ComponentProps<'li'>) => (
-  <li
-    role="presentation"
-    aria-hidden="true"
-    className={cn('[&>svg]:size-3.5', className)}
-    {...props}
-  >
-    {children ?? <ChevronRight />}
-  </li>
-)
-BreadcrumbSeparator.displayName = 'BreadcrumbSeparator'
