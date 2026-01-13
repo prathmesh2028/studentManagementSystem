@@ -44,10 +44,12 @@ export function EditUserDialog({ user, onUserUpdated, open, onOpenChange }: Edit
   });
 
   useEffect(() => {
-    form.reset({
-      name: user.name,
-      email: user.email,
-    });
+    if (user) {
+      form.reset({
+        name: user.name,
+        email: user.email,
+      });
+    }
   }, [user, form]);
 
 
