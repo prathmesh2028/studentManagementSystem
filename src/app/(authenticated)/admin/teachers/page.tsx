@@ -1,4 +1,7 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+
+'use client';
+
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,6 +16,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { AddUserDialog } from '@/components/admin/add-user-dialog';
 
 export default function AdminTeachersPage() {
     const teachers = users.filter(u => u.role === 'teacher');
@@ -24,10 +28,12 @@ export default function AdminTeachersPage() {
                     <h1 className="text-3xl font-bold font-headline">Teachers</h1>
                     <p className="text-muted-foreground">Manage all teacher accounts and information.</p>
                 </div>
-                <Button>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Add Teacher
-                </Button>
+                <AddUserDialog role="teacher">
+                    <Button>
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add Teacher
+                    </Button>
+                </AddUserDialog>
             </div>
             <Card>
                 <CardHeader>
@@ -94,3 +100,4 @@ export default function AdminTeachersPage() {
         </div>
     );
 }
+
