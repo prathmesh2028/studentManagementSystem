@@ -1,11 +1,12 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { users, courses } from '@/lib/mock-data';
+import { users as initialUsers, courses } from '@/lib/mock-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { MoreHorizontal, PlusCircle, Search } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -17,9 +18,25 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { AddUserDialog } from '@/components/admin/add-user-dialog';
+import type { User } from '@/lib/types';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function AdminTeachersPage() {
+    const [users, setUsers] = useState<User[]>(initialUsers);
+    
     const teachers = users.filter(u => u.role === 'teacher');
+
+    const handleAddUser = (newUser: Omit<User, 'id' | 'avatarUrl'>) => {
+        const avatar = PlaceHolderImages.find(p => p.id.includes('avatar'));
+        setUsers(prevUsers => [
+            ...prevUsers,
+            {
+                ...newUser,
+                id: (prevUsers.length + 1).toString(),
+                avatarUrl: avatar?.imageUrl || '',
+            }
+        ]);
+    };
 
     return (
         <div className="space-y-8">
@@ -28,7 +45,7 @@ export default function AdminTeachersPage() {
                     <h1 className="text-3xl font-bold font-headline">Teachers</h1>
                     <p className="text-muted-foreground">Manage all teacher accounts and information.</p>
                 </div>
-                <AddUserDialog role="teacher">
+                <AddUserDialog role="teacher" onUserAdded={handleAddUser}>
                     <Button>
                         <PlusCircle className="mr-2 h-4 w-4" />
                         Add Teacher
@@ -100,4 +117,3 @@ export default function AdminTeachersPage() {
         </div>
     );
 }
-

@@ -19,6 +19,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import type { User } from '@/lib/types';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -28,9 +29,10 @@ const formSchema = z.object({
 type AddUserDialogProps = {
   role: 'student' | 'teacher';
   children: React.ReactNode;
+  onUserAdded: (user: Omit<User, 'id' | 'avatarUrl'>) => void;
 };
 
-export function AddUserDialog({ role, children }: AddUserDialogProps) {
+export function AddUserDialog({ role, children, onUserAdded }: AddUserDialogProps) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -45,10 +47,11 @@ export function AddUserDialog({ role, children }: AddUserDialogProps) {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    // Here you would typically call an API to create the user.
-    // We'll simulate it with a timeout.
-    console.log({ ...values, role });
+    
+    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    onUserAdded({ ...values, role });
 
     toast({
       title: `${role.charAt(0).toUpperCase() + role.slice(1)} Added`,
@@ -110,4 +113,3 @@ export function AddUserDialog({ role, children }: AddUserDialogProps) {
     </Dialog>
   );
 }
-
