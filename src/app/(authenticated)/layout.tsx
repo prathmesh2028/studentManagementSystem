@@ -1,6 +1,6 @@
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import { MainSidebar } from '@/components/shared/main-sidebar';
-import { Header } from '@/components/shared/header';
+import { HeaderClient } from '@/components/shared/header-client';
 
 export default function AuthenticatedLayout({
   children,
@@ -14,7 +14,7 @@ export default function AuthenticatedLayout({
       </Sidebar>
       <SidebarInset>
         <div className="flex flex-col min-h-screen">
-          <Header />
+          <HeaderClient />
           <main className="flex-1 p-4 md:p-8 pt-4 bg-background">
             {children}
           </main>

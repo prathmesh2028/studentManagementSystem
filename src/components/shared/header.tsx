@@ -1,12 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Bell, Search, ChevronRight } from 'lucide-react';
+import { Bell, Search } from 'lucide-react';
 import * as React from 'react';
 import {
-  Breadcrumb as ShadcnBreadcrumb,
+  Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
@@ -31,14 +30,13 @@ import { Input } from '@/components/ui/input';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { notifications, users } from '@/lib/mock-data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 function BreadcrumbNav() {
   const pathname = usePathname();
   const segments = pathname.split('/').filter(Boolean);
 
   return (
-    <ShadcnBreadcrumb className="hidden md:flex">
+    <Breadcrumb className="hidden md:flex">
       <BreadcrumbList>
         {segments.map((segment, index) => {
           const href = '/' + segments.slice(0, index + 1).join('/');
@@ -59,7 +57,7 @@ function BreadcrumbNav() {
           );
         })}
       </BreadcrumbList>
-    </ShadcnBreadcrumb>
+    </Breadcrumb>
   );
 }
 
