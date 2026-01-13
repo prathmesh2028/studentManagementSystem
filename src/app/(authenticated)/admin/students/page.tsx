@@ -1,7 +1,7 @@
-
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
@@ -16,13 +16,27 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { AddUserDialog } from '@/components/admin/add-user-dialog';
+import { EditUserDialog } from '@/components/admin/edit-user-dialog';
 import type { User } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function AdminStudentsPage() {
     const [users, setUsers] = useState<User[]>(initialUsers);
+    const [userToDelete, setUserToDelete] = useState<User | null>(null);
+    const [userToEdit, setUserToEdit] = useState<User | null>(null);
 
     const students = users.filter(u => u.role === 'student');
 
@@ -32,10 +46,19 @@ export default function AdminStudentsPage() {
             ...prevUsers,
             {
                 ...newUser,
-                id: (prevUsers.length + 1).toString(),
+                id: `user-${Date.now()}`,
                 avatarUrl: avatar?.imageUrl || '',
             }
         ]);
+    };
+
+    const handleUpdateUser = (updatedUser: User) => {
+        setUsers(prevUsers => prevUsers.map(user => user.id === updatedUser.id ? updatedUser : user));
+    };
+
+    const handleDeleteUser = (userId: string) => {
+        setUsers(prevUsers => prevUsers.filter(user => user.id !== userId));
+        setUserToDelete(null);
     };
 
     return (
@@ -101,9 +124,16 @@ export default function AdminStudentsPage() {
                                                 </DropdownMenuTrigger>
                                                 <DropdownMenuContent align="end">
                                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                                    <DropdownMenuItem>Edit</DropdownMenuItem>
-                                                    <DropdownMenuItem>View Grades</DropdownMenuItem>
-                                                    <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
+                                                    <DropdownMenuItem onSelect={() => setUserToEdit(student)}>
+                                                        Edit
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuItem asChild>
+                                                      <Link href={`/admin/students/${student.id}/grades`}>View Grades</Link>
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuSeparator />
+                                                    <DropdownMenuItem className="text-destructive" onSelect={() => setUserToDelete(student)}>
+                                                        Delete
+                                                    </DropdownMenuItem>
                                                 </DropdownMenuContent>
                                             </DropdownMenu>
                                         </TableCell>
@@ -114,7 +144,32 @@ export default function AdminStudentsPage() {
                     </Table>
                 </CardContent>
             </Card>
+
+            {userToEdit && (
+                <EditUserDialog
+                    user={userToEdit}
+                    onUserUpdated={handleUpdateUser}
+                    open={!!userToEdit}
+                    onOpenChange={(isOpen) => !isOpen && setUserToEdit(null)}
+                />
+            )}
+
+            {userToDelete && (
+                 <AlertDialog open={!!userToDelete} onOpenChange={(isOpen) => !isOpen && setUserToDelete(null)}>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This action cannot be undone. This will permanently delete the account for <span className="font-semibold">{userToDelete.name}</span>.
+                        </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleDeleteUser(userToDelete.id)}>Delete</AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+            )}
         </div>
     );
 }
-
