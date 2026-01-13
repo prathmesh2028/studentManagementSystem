@@ -39,7 +39,7 @@ function BreadcrumbNav() {
 
   return (
     <ShadcnBreadcrumb className="hidden md:flex">
-      <ShadcnBreadcrumbList>
+      <BreadcrumbList>
         {segments.map((segment, index) => {
           const href = '/' + segments.slice(0, index + 1).join('/');
           const isLast = index === segments.length - 1;
@@ -58,7 +58,7 @@ function BreadcrumbNav() {
             </React.Fragment>
           );
         })}
-      </ShadcnBreadcrumbList>
+      </BreadcrumbList>
     </ShadcnBreadcrumb>
   );
 }
