@@ -17,7 +17,13 @@ import { ArrowRight, Loader2 } from 'lucide-react';
 export default function LoginForm() {
   const router = useRouter();
   const [role, setRole] = useState('student');
+  const [email, setEmail] = useState('student@example.com');
   const [isLoading, setIsLoading] = useState(false);
+
+  const handleRoleChange = (newRole: string) => {
+    setRole(newRole);
+    setEmail(`${newRole}@example.com`);
+  };
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,7 +40,7 @@ export default function LoginForm() {
     <form onSubmit={handleLogin} className="space-y-6">
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" placeholder="user@example.com" defaultValue={`${role}@example.com`} required />
+        <Input id="email" type="email" placeholder="user@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>
@@ -42,7 +48,7 @@ export default function LoginForm() {
       </div>
       <div className="space-y-2">
         <Label htmlFor="role">Role</Label>
-        <Select value={role} onValueChange={setRole}>
+        <Select value={role} onValueChange={handleRoleChange}>
           <SelectTrigger id="role">
             <SelectValue placeholder="Select a role" />
           </SelectTrigger>

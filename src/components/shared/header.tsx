@@ -7,11 +7,11 @@ import { Bell, Search, ChevronRight } from 'lucide-react';
 import * as React from 'react';
 import {
   Breadcrumb as ShadcnBreadcrumb,
-  BreadcrumbItem as ShadcnBreadcrumbItem,
-  BreadcrumbLink as ShadcnBreadcrumbLink,
-  BreadcrumbList as ShadcnBreadcrumbList,
-  BreadcrumbPage as ShadcnBreadcrumbPage,
-  BreadcrumbSeparator as ShadcnBreadcrumbSeparator,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import {
@@ -30,7 +30,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { notifications } from '@/lib/mock-data';
+import { notifications, users } from '@/lib/mock-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 function BreadcrumbNav() {
@@ -45,16 +45,16 @@ function BreadcrumbNav() {
           const isLast = index === segments.length - 1;
           return (
             <React.Fragment key={href}>
-              <ShadcnBreadcrumbItem>
+              <BreadcrumbItem>
                 {isLast ? (
-                  <ShadcnBreadcrumbPage className="capitalize">{segment}</ShadcnBreadcrumbPage>
+                  <BreadcrumbPage className="capitalize">{segment}</BreadcrumbPage>
                 ) : (
-                  <ShadcnBreadcrumbLink asChild>
+                  <BreadcrumbLink asChild>
                     <Link href={href} className="capitalize">{segment}</Link>
-                  </ShadcnBreadcrumbLink>
+                  </BreadcrumbLink>
                 )}
-              </ShadcnBreadcrumbItem>
-              {!isLast && <ShadcnBreadcrumbSeparator />}
+              </BreadcrumbItem>
+              {!isLast && <BreadcrumbSeparator />}
             </React.Fragment>
           );
         })}
@@ -64,7 +64,13 @@ function BreadcrumbNav() {
 }
 
 export function Header() {
-  const userAvatar = PlaceHolderImages.find(p => p.id === 'avatar-1');
+  const pathname = usePathname();
+  const role = pathname.split('/')[1] as 'student' | 'teacher' | 'admin';
+  const user = users.find(u => u.role === role);
+
+  const userAvatar = user?.avatarUrl;
+  const userFallback = user ? user.name.charAt(0) : 'U';
+
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-card px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <SidebarTrigger className="md:hidden" />
@@ -113,8 +119,8 @@ export function Header() {
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
             <Avatar>
-              {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} />}
-              <AvatarFallback>U</AvatarFallback>
+              {userAvatar && <AvatarImage src={userAvatar} alt={user?.name} />}
+              <AvatarFallback>{userFallback}</AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>

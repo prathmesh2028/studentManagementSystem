@@ -2,10 +2,10 @@ import type { User, Course, Grade, Attendance, Notification, Material, Assignmen
 import { PlaceHolderImages } from './placeholder-images';
 
 export const users: User[] = [
-  { id: '1', name: 'Alice Johnson', email: 'alice@example.com', role: 'student', avatarUrl: PlaceHolderImages.find(p => p.id === 'avatar-1')?.imageUrl || '' },
+  { id: '1', name: 'Alice Johnson', email: 'student@example.com', role: 'student', avatarUrl: PlaceHolderImages.find(p => p.id === 'avatar-student')?.imageUrl || '' },
   { id: '2', name: 'Bob Williams', email: 'bob@example.com', role: 'student', avatarUrl: PlaceHolderImages.find(p => p.id === 'avatar-2')?.imageUrl || '' },
   { id: '3', name: 'Charlie Brown', email: 'charlie@example.com', role: 'student', avatarUrl: PlaceHolderImages.find(p => p.id === 'avatar-3')?.imageUrl || '' },
-  { id: '4', name: 'Diana Miller', email: 'diana@example.com', role: 'teacher', avatarUrl: PlaceHolderImages.find(p => p.id === 'avatar-teacher')?.imageUrl || '' },
+  { id: '4', name: 'Diana Miller', email: 'teacher@example.com', role: 'teacher', avatarUrl: PlaceHolderImages.find(p => p.id === 'avatar-teacher')?.imageUrl || '' },
   { id: '5', name: 'Admin User', email: 'admin@example.com', role: 'admin', avatarUrl: PlaceHolderImages.find(p => p.id === 'avatar-admin')?.imageUrl || '' },
   { id: '6', name: 'Eve Davis', email: 'eve@example.com', role: 'teacher', avatarUrl: PlaceHolderImages.find(p => p.id === 'avatar-4')?.imageUrl || '' },
 ];
@@ -43,6 +43,9 @@ export const materials: Material[] = [
     { id: 'm2', courseId: '101', title: 'Video: Big O Notation Explained', type: 'video', url: '#', uploadedAt: '2023-09-10' },
     { id: 'm3', courseId: '102', title: 'Reading: The Fall of Rome', type: 'pdf', url: '#', uploadedAt: '2023-09-08' },
     { id: 'm4', courseId: '103', title: 'Practice: Derivative Problems', type: 'link', url: '#', uploadedAt: '2023-09-12' },
+    { id: 'm5', courseId: '101', title: 'Data Structures Overview', type: 'pdf', url: '#', uploadedAt: '2023-09-15' },
+    { id: 'm6', courseId: '102', title: 'Timeline of Ancient Greece', type: 'link', url: '#', uploadedAt: '2023-09-18' },
+    { id: 'm7', courseId: '103', title: 'Video: Integration by Parts', type: 'video', url: '#', uploadedAt: '2023-09-20' },
 ]
 
 export const assignments: Assignment[] = [
