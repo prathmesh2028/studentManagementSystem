@@ -12,13 +12,17 @@ const materialIcons = {
     link: <LinkIcon className="h-6 w-6 text-green-500" />,
 };
 
-export default function MaterialsPage() {
+export default function TeacherMaterialsPage() {
+    const teacherId = '4';
+    const teacherCourses = courses.filter(c => c.teacherId === teacherId);
+    const teacherMaterials = materials.filter(m => teacherCourses.some(c => c.id === m.courseId));
+
     return (
         <div className="space-y-8">
             <div className="flex items-center justify-between gap-4 flex-wrap">
                 <div>
                     <h1 className="text-3xl font-bold font-headline">Course Materials</h1>
-                    <p className="text-muted-foreground">Find all your lecture notes, videos, and resources here.</p>
+                    <p className="text-muted-foreground">Manage materials for your courses.</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button>
@@ -42,7 +46,7 @@ export default function MaterialsPage() {
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">All Courses</SelectItem>
-                                    {courses.map(course => (
+                                    {teacherCourses.map(course => (
                                         <SelectItem key={course.id} value={course.id}>{course.name}</SelectItem>
                                     ))}
                                 </SelectContent>
@@ -52,7 +56,7 @@ export default function MaterialsPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {materials.map(material => {
+                        {teacherMaterials.map(material => {
                             const course = courses.find(c => c.id === material.courseId);
                             return (
                                 <Card key={material.id} className="flex flex-col">

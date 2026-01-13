@@ -46,6 +46,8 @@ export const materials: Material[] = [
     { id: 'm5', courseId: '101', title: 'Data Structures Overview', type: 'pdf', url: '#', uploadedAt: '2023-09-15' },
     { id: 'm6', courseId: '102', title: 'Timeline of Ancient Greece', type: 'link', url: '#', uploadedAt: '2023-09-18' },
     { id: 'm7', courseId: '103', title: 'Video: Integration by Parts', type: 'video', url: '#', uploadedAt: '2023-09-20' },
+    { id: 'm8', courseId: '101', title: 'Sample Final Exam Questions', type: 'pdf', url: '#', uploadedAt: '2023-11-05' },
+    { id: 'm9', courseId: '103', title: 'Calculus Cheat Sheet', type: 'pdf', url: '#', uploadedAt: '2023-11-02' },
 ]
 
 export const assignments: Assignment[] = [
