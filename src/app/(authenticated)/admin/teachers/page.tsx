@@ -32,7 +32,7 @@ export default function AdminTeachersPage() {
             ...prevUsers,
             {
                 ...newUser,
-                id: (prevUsers.length + 1).toString(),
+                id: `user-${Date.now()}`,
                 avatarUrl: avatar?.imageUrl || '',
             }
         ]);
